@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mộc An Garden — Căn hộ vườn cho gia đình trẻ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1EEE4;
+    --paper-2:#E9E4D5;
+    --ink:#233224;
+    --ink-soft:#48584A;
+    --sage:#7C9473;
+    --sage-deep:#4F6B49;
+    --sage-pale:#DCE5D5;
+    --clay:#C17B5A;
+    --line:rgba(35,50,36,.14);
+    --max:1180px;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Work Sans',sans-serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display{font-family:'Newsreader',serif;font-weight:500;margin:0;letter-spacing:-0.01em;color:var(--ink);}
+  em{font-style:italic;color:var(--sage-deep);}
+  p{margin:0;line-height:1.75;color:var(--ink-soft);}
+  a{color:inherit;text-decoration:none;}
+  svg{display:block;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 30px;}
+  .eyebrow{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;font-family:'Work Sans',sans-serif;}
+  .btn-sage{background:var(--sage-deep);color:#fff;}
+  .btn-sage:hover{transform:translateY(-2px);background:var(--ink);}
+  .btn-line{background:transparent;border-color:var(--ink);color:var(--ink);}
+  .btn-line:hover{transform:translateY(-2px);border-color:var(--sage-deep);color:var(--sage-deep);}
+
+  .site-header{position:sticky;top:0;z-index:60;padding:24px 0;background:rgba(241,238,228,0);transition:background .3s ease,padding .3s ease,box-shadow .3s ease;}
+  .site-header.scrolled{background:rgba(241,238,228,.92);backdrop-filter:blur(8px);padding:14px 0;box-shadow:0 4px 20px rgba(35,50,36,.08);}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;}
+  .logo{font-family:'Newsreader',serif;font-weight:600;font-size:20px;}
+  .logo em{font-style:italic;}
+  .nav{display:flex;gap:28px;}
+  .nav a{font-size:14px;font-weight:600;color:var(--ink-soft);transition:color .2s ease;}
+  .nav a:hover{color:var(--sage-deep);}
+  .menu-toggle{display:none;background:none;border:none;font-size:24px;color:var(--ink);cursor:pointer;}
+
+  /* HERO editorial split */
+  .hero{padding:70px 0 100px;}
+  .hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:50px;align-items:end;}
+  .hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.12;}
+  .hero-desc{margin-top:24px;max-width:440px;font-size:16px;}
+  .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .hero-card{background:var(--ink);color:#fff;border-radius:var(--radius);padding:30px;}
+  .hero-card .num{font-family:'Newsreader',serif;font-size:38px;color:var(--sage-pale);}
+  .hero-card .lbl{font-size:12.5px;color:#B9C4B2;margin-top:4px;text-transform:uppercase;letter-spacing:.06em;}
+  .hero-card hr{border:none;border-top:1px solid rgba(255,255,255,.15);margin:18px 0;}
+
+  .badge{display:inline-block;background:var(--clay);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px;}
+
+  /* SECTION GENERIC */
+  .section{padding:110px 0;}
+  .section-alt{background:var(--paper-2);}
+  .section-head{margin-bottom:56px;max-width:560px;}
+  .section-head h2{font-size:clamp(28px,3.2vw,38px);margin-top:10px;}
+
+  /* TIMELINE - Một ngày ở Mộc An */
+  .timeline{position:relative;margin-top:20px;}
+  .timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line);transform:translateX(-50%);}
+  .t-item{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:50px 0;position:relative;}
+  .t-item .t-visual{
+    height:220px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,var(--sage-pale),var(--paper-2));
+  }
+  .t-item .t-visual span{font-size:13px;color:var(--sage-deep);font-style:italic;font-family:'Newsreader',serif;}
+  .t-item .t-text{padding:0 20px;}
+  .t-time{font-family:'Newsreader',serif;font-style:italic;font-size:15px;color:var(--sage-deep);}
+  .t-text h3{font-size:24px;margin:8px 0 12px;}
+  .t-text p{font-size:14.5px;max-width:380px;}
+  .t-dot{
+    position:absolute;left:50%;top:50px;transform:translateX(-50%);
+    width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--sage-deep);z-index:2;
+  }
+  .t-item.reverse .t-visual{order:2;}
+  .t-item.reverse .t-text{text-align:right;margin-left:auto;}
+
+  /* AMENITIES */
+  .amenities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .amenity-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;transition:border-color .25s ease, transform .25s ease;}
+  .amenity-card:hover{border-color:var(--sage-deep);transform:translateY(-3px);}
+  .amenity-card svg{width:28px;height:28px;color:var(--sage-deep);margin-bottom:16px;}
+  .amenity-card h3{font-size:18px;margin-bottom:8px;}
+  .amenity-card p{font-size:14px;}
+
+  /* UNIT CARDS */
+  .unit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .unit-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);}
+  .unit-img{height:160px;background:linear-gradient(150deg,var(--sage-pale),var(--sage));display:flex;align-items:center;justify-content:center;}
+  .unit-img span{font-family:'Newsreader',serif;font-style:italic;color:#fff;font-size:13px;}
+  .unit-body{padding:24px;}
+  .unit-body h3{font-size:19px;}
+  .unit-body .price{font-family:'Newsreader',serif;color:var(--sage-deep);font-size:18px;margin:10px 0 14px;}
+  .unit-body .meta{font-size:13px;color:var(--ink-soft);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;}
+
+  /* LOCATION */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .loc-list{list-style:none;margin:0;padding:0;}
+  .loc-list li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .loc-list b{font-weight:600;}
+  .loc-list span{color:var(--sage-deep);font-weight:700;font-size:13px;white-space:nowrap;margin-left:14px;}
+  .loc-map{background:var(--sage-pale);border-radius:var(--radius);padding:10px;}
+
+  /* FAQ accordion */
+  .faq{max-width:760px;}
+  details{border-bottom:1px solid var(--line);padding:22px 0;}
+  details summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);}
+  details summary::-webkit-details-marker{display:none;}
+  details summary::after{content:"+";font-size:20px;color:var(--sage-deep);transition:transform .25s ease;}
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{margin-top:14px;font-size:14.5px;max-width:600px;}
+
+  /* CTA */
+  .cta-band{background:var(--ink);color:#fff;padding:90px 0;border-radius:36px;margin:0 30px;}
+  .cta-inner{max-width:var(--max);margin:0 auto;padding:0 30px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .cta-inner h2{color:#fff;font-size:clamp(26px,3.2vw,36px);}
+  .cta-inner p.sub{color:#B9C4B2;margin-top:14px;max-width:380px;}
+  .reg-form{display:grid;gap:12px;}
+  .reg-form input, .reg-form select{padding:15px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-family:'Work Sans',sans-serif;font-size:14.5px;}
+  .reg-form input::placeholder{color:#9BAA98;}
+  #formMsg3{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--sage-pale);min-height:18px;}
+
+  /* FOOTER */
+  .site-footer{padding:70px 0 30px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;padding-bottom:40px;border-bottom:1px solid var(--line);}
+  .footer-grid a{display:block;font-size:14px;color:var(--ink-soft);padding:4px 0;}
+  .footer-bottom{padding-top:24px;font-size:12px;color:#7E8A7B;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease;}
+  [data-reveal].in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    [data-reveal]{opacity:1;transform:none;transition:none;}
+  }
+
+  @media (max-width:980px){
+    .nav{display:none;}
+    .menu-toggle{display:block;}
+    .hero-grid,.loc-grid,.cta-inner{grid-template-columns:1fr;}
+    .amenities-grid,.unit-grid{grid-template-columns:1fr 1fr;}
+    .timeline::before{left:20px;}
+    .t-item{grid-template-columns:1fr;gap:18px;}
+    .t-item .t-visual{order:0 !important;height:160px;}
+    .t-item .t-text{text-align:left !important;margin-left:0 !important;padding-left:46px;}
+    .t-dot{left:20px;}
+    .cta-band{margin:0 16px;}
+  }
+  @media (max-width:560px){
+    .amenities-grid,.unit-grid{grid-template-columns:1fr;}
+    .footer-grid{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <div class="logo">Mộc An <em>Garden</em></div>
+    <nav class="nav">
+      <a href="#ngay">Một ngày ở đây</a>
+      <a href="#tien-ich">Tiện ích</a>
+      <a href="#can-ho">Căn hộ</a>
+      <a href="#vi-tri">Vị trí</a>
+      <a href="#faq">Hỏi đáp</a>
+    </nav>
+    <a class="btn btn-sage" href="#lien-he" style="padding:11px 22px;font-size:13.5px;">Nhận tài liệu dự án</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div data-reveal>
+      <span class="badge">Mới mở bán giai đoạn 1</span>
+      <h1>Một khu vườn để <em>con trẻ lớn lên</em>, một mái nhà để cả nhà nghỉ ngơi.</h1>
+      <p class="hero-desc">Mộc An Garden — 6 block thấp tầng giữa thảm xanh 2 hecta tại Bình Thủy, Cần Thơ. Nơi trẻ con có sân chơi để chạy, người lớn có ban công để chậm lại.</p>
+      <div class="hero-cta">
+        <a class="btn btn-sage" href="#lien-he">Nhận tài liệu dự án</a>
+        <a class="btn btn-line" href="#ngay">Xem một ngày ở Mộc An ↓</a>
+      </div>
+    </div>
+    <div class="hero-card" data-reveal>
+      <div class="num">2 ha</div><div class="lbl">Mảng xanh nội khu</div>
+      <hr>
+      <div class="num">6</div><div class="lbl">Block, tối đa 12 tầng</div>
+      <hr>
+      <div class="num">3</div><div class="lbl">Trường học trong bán kính 1km</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ngay">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Nhịp sống</span>
+      <h2>Một ngày ở Mộc An</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item" data-reveal>
+        <div class="t-visual"><span>Sân chơi &amp; lối dạo bộ buổi sáng</span></div>
+        <div class="t-text"><span class="t-time">Buổi sáng</span><h3>Chạy bộ giữa hàng cây</h3><p>Lối dạo quanh hồ cảnh quan, sân chơi trẻ em mở cửa từ 6h, không khí trong lành trước giờ đi học, đi làm.</p></div>
+        <div class="t-dot"></div>
+      </div>
+      <div class="t-item reverse" data-reveal>
+        <div class="t-visual"><span>Hồ bơi mát giữa trưa nắng</span></div>
+        <div class="t-text"><span class="t-time">Buổi trưa</span><h3>Mát lành bên hồ bơi</h3><p>Hồ bơi gia đình có khu riêng cho trẻ nhỏ, mái che một phần, lý tưởng cho buổi trưa cuối tuần.</p></div>
+        <div class="t-dot"></div>
+      </div>
+      <div class="t-item" data-reveal>
+        <div class="t-visual"><span>Khu BBQ sân vườn cuối ngày</span></div>
+        <div class="t-text"><span class="t-time">Buổi chiều</span><h3>Quây quần bên bếp vườn</h3><p>Khu BBQ ngoài trời, sân cỏ rộng cho trẻ chơi bóng trong lúc người lớn chuẩn bị bữa tối.</p></div>
+        <div class="t-dot"></div>
+      </div>
+      <div class="t-item reverse" data-reveal>
+        <div class="t-visual"><span>Đèn vườn &amp; an ninh ban đêm</span></div>
+        <div class="t-text"><span class="t-time">Buổi tối</span><h3>An yên dưới ánh đèn vườn</h3><p>Hệ thống đèn cảnh quan dịu mắt, bảo vệ tuần tra 24/7, camera AI toàn khu — ngủ ngon không lo nghĩ.</p></div>
+        <div class="t-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="tien-ich">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Tiện ích cộng đồng</span>
+      <h2>Mọi thứ trong tầm chân đi bộ</h2>
+    </div>
+    <div class="amenities-grid" data-reveal>
+      <div class="amenity-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c4-3 7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 3 8 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <h3>Vườn cộng đồng</h3>
+        <p>Khu vực trồng rau, hoa chung cho cư dân cùng chăm sóc mỗi cuối tuần.</p>
+      </div>
+      <div class="amenity-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-6h4v6"/></svg>
+        <h3>Nhà sinh hoạt cộng đồng</h3>
+        <p>Không gian tổ chức sự kiện, lớp học kỹ năng cho trẻ, họp mặt cư dân.</p>
+      </div>
+      <div class="amenity-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
+        <h3>Sân chơi trẻ em</h3>
+        <p>Khu vui chơi an toàn, mặt sàn cao su giảm chấn, có khu riêng theo độ tuổi.</p>
+      </div>
+      <div class="amenity-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h18M5 17V9l7-5 7 5v8"/></svg>
+        <h3>Khu BBQ ngoài trời</h3>
+        <p>4 khu bếp ngoài trời có mái che, đặt chỗ qua ứng dụng cư dân.</p>
+      </div>
+      <div class="amenity-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 17c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M2 12c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/></svg>
+        <h3>Hồ bơi gia đình</h3>
+        <p>Khu nước nông riêng cho trẻ nhỏ, có nhân viên cứu hộ trong giờ mở cửa.</p>
+      </div>
+      <div class="amenity-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 7v6c0 5 4 7.5 8 8 4-.5 8-3 8-8V7l-8-4Z"/></svg>
+        <h3>An ninh 24/7</h3>
+        <p>Camera AI toàn khu, kiểm soát ra vào bằng thẻ từ, bảo vệ tuần tra liên tục.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="can-ho">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Loại căn hộ</span>
+      <h2>Vừa vặn cho mọi gia đình</h2>
+    </div>
+    <div class="unit-grid" data-reveal>
+      <div class="unit-card">
+        <div class="unit-img"><span>2 phòng ngủ</span></div>
+        <div class="unit-body">
+          <h3>Căn 2 phòng ngủ</h3>
+          <div class="price">Từ 1,75 tỷ</div>
+          <div class="meta"><span>68 m²</span><span>2 WC</span><span>View vườn</span></div>
+        </div>
+      </div>
+      <div class="unit-card">
+        <div class="unit-img"><span>3 phòng ngủ</span></div>
+        <div class="unit-body">
+          <h3>Căn 3 phòng ngủ</h3>
+          <div class="price">Từ 2,35 tỷ</div>
+          <div class="meta"><span>86 m²</span><span>2 WC</span><span>Căn góc</span></div>
+        </div>
+      </div>
+      <div class="unit-card">
+        <div class="unit-img"><span>Duplex sân vườn</span></div>
+        <div class="unit-body">
+          <h3>Duplex tầng trệt</h3>
+          <div class="price">Từ 3,1 tỷ</div>
+          <div class="meta"><span>110 m²</span><span>Sân riêng</span><span>3 WC</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="vi-tri">
+  <div class="wrap loc-grid">
+    <ul class="loc-list" data-reveal>
+      <li><b>Trường Tiểu học Bình Thủy</b><span>5 phút đi bộ</span></li>
+      <li><b>Trường Quốc tế Cần Thơ</b><span>10 phút</span></li>
+      <li><b>Bệnh viện Đa khoa Bình Thủy</b><span>7 phút</span></li>
+      <li><b>Siêu thị Co.opmart</b><span>6 phút</span></li>
+      <li><b>Công viên sông Bình Thủy</b><span>8 phút</span></li>
+    </ul>
+    <div class="loc-map" data-reveal>
+      <svg viewBox="0 0 480 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="320" rx="14" fill="#F1EEE4"/>
+        <path d="M40 20v280M150 20v280M260 20v280M370 20v280" stroke="#D9D2BD" stroke-width="2"/>
+        <path d="M0 160h480" stroke="#D9D2BD" stroke-width="2"/>
+        <circle cx="210" cy="160" r="9" fill="#4F6B49"/>
+        <circle cx="210" cy="160" r="16" fill="none" stroke="#4F6B49" stroke-width="1.5"/>
+        <text x="228" y="156" fill="#233224" font-family="Work Sans, sans-serif" font-size="13" font-weight="700">Mộc An Garden</text>
+        <circle cx="90" cy="90" r="4" fill="#C17B5A"/>
+        <text x="100" y="94" fill="#48584A" font-family="Work Sans, sans-serif" font-size="11">Trường Tiểu học</text>
+        <circle cx="340" cy="230" r="4" fill="#C17B5A"/>
+        <text x="350" y="234" fill="#48584A" font-family="Work Sans, sans-serif" font-size="11">Co.opmart</text>
+        <circle cx="400" cy="80" r="4" fill="#C17B5A"/>
+        <text x="300" y="70" fill="#48584A" font-family="Work Sans, sans-serif" font-size="11">Bệnh viện</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Câu hỏi thường gặp</span>
+      <h2>Giải đáp trước khi quyết định</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details open>
+        <summary>Dự án dự kiến bàn giao khi nào?</summary>
+        <p>Giai đoạn 1 dự kiến bàn giao vào quý III năm 2027, đã hoàn thiện phần thô và đang trong giai đoạn hoàn thiện nội thất.</p>
+      </details>
+      <details>
+        <summary>Có hỗ trợ vay ngân hàng không?</summary>
+        <p>Chủ đầu tư liên kết với 3 ngân hàng hỗ trợ vay đến 70% giá trị căn hộ, lãi suất ưu đãi trong 24 tháng đầu.</p>
+      </details>
+      <details>
+        <summary>Phí quản lý hàng tháng là bao nhiêu?</summary>
+        <p>Phí quản lý dự kiến khoảng 12.000 – 14.000 VNĐ/m²/tháng, đã bao gồm an ninh, vệ sinh và bảo trì tiện ích chung.</p>
+      </details>
+      <details>
+        <summary>Có cho phép nuôi thú cưng không?</summary>
+        <p>Có. Mộc An Garden có khu vực dạo bộ riêng cho thú cưng và quy định nuôi thú cưng rõ ràng trong nội quy chung cư.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="lien-he">
+  <div class="cta-inner">
+    <div data-reveal>
+      <h2>Nhận bộ tài liệu dự án &amp; bảng giá mới nhất</h2>
+      <p class="sub">Đăng ký để nhận thông tin chi tiết về tiến độ, mặt bằng và chính sách ưu đãi giai đoạn 1.</p>
+    </div>
+    <form class="reg-form" id="regForm3" data-reveal>
+      <input type="text" placeholder="Họ và tên" required>
+      <input type="tel" placeholder="Số điện thoại" required pattern="[0-9]{9,11}">
+      <select required>
+        <option value="" disabled selected>Loại căn quan tâm</option>
+        <option>2 phòng ngủ</option>
+        <option>3 phòng ngủ</option>
+        <option>Duplex sân vườn</option>
+      </select>
+      <button type="submit" class="btn btn-sage">Nhận tài liệu dự án</button>
+      <p id="formMsg3"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px;">Mộc An <em>Garden</em></div>
+        <p style="max-width:260px;">Phường Bình Thủy, TP. Cần Thơ.<br>Chủ đầu tư: Xanh Land.</p>
+      </div>
+      <div>
+        <a href="tel:19003636">Hotline: 1900 3636</a>
+        <a href="mailto:info@mocangarden.vn">info@mocangarden.vn</a>
+      </div>
+      <div>
+        <a href="#">Facebook</a>
+        <a href="#">Zalo OA</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mộc An Garden — Xanh Land. Trang demo dùng cho mục đích minh họa.</span>
+      <span>Hình ảnh, phối cảnh, giá bán mang tính chất minh họa, có thể thay đổi theo quy hoạch được duyệt.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.querySelector('.nav');
+  menuToggle.addEventListener('click', () => {
+    const open = nav.style.display === 'flex';
+    nav.style.display = open ? 'none' : 'flex';
+    Object.assign(nav.style, {flexDirection:'column', position:'absolute', top:'64px', left:'0', right:'0', background:'#F1EEE4', padding:'20px 30px', gap:'16px', borderBottom:'1px solid rgba(35,50,36,.14)'});
+  });
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('in'); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+  if(prefersReduced) document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('in'));
+
+  document.getElementById('regForm3').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formMsg3').textContent = 'Cảm ơn bạn! Bộ tài liệu sẽ được gửi qua số điện thoại trong ít phút.';
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
